@@ -4,6 +4,8 @@
 #
 # Read `man 5 sway` for a complete reference.
 
+font pango:JetBrains Mono 11
+
 exec_always waybar
 exec_always swaybg -i ~/Wallpapers/bear.png
 
@@ -20,7 +22,7 @@ set $right l
 set $term kitty
 # Your preferred application launcher
 set $menu rofi
-set $browser librewolf
+set $browser firefox
 
 ### Idle configuration
 #

@@ -1,0 +1,18 @@
+@define-color fg rgba(190, 185, 155, 1);
+@define-color fg_alt rgba(190, 185, 155, 1);
+@define-color fg_soft rgba(115, 120, 110, 0.5);
+
+@define-color bg rgba(17, 17, 24, 0.98);
+@define-color bg_alt transparent;
+@define-color bg_soft rgba(24, 24, 33, 0.8);
+
+@define-color tooltip_bg rgb(17, 17, 24);
+@define-color hover rgba(100, 125, 145, 0.07);
+
+@define-color workspace_inactive rgba(65, 65, 78, 0.85);
+@define-color workspace_active rgba(45, 45, 57, 0.9);
+@define-color workspace_hover rgba(100, 125, 145, 0.09);
+
+@define-color urgent rgba(175, 65, 75, 1);
+@define-color active rgba(85, 105, 150, 1);
+@define-color good rgba(100, 130, 85, 1);
