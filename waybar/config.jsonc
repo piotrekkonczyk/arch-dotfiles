@@ -117,5 +117,5 @@
       "path": "/",
       "tooltip": true,
       "tooltip-format": "Root: Used {specific_used:0.2f}G / free {specific_free:0.2f}G"
-    },
+    }
 } , 

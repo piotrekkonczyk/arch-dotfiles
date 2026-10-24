@@ -13,7 +13,7 @@
 
 #-- File Editor
 # Default: $EDITOR
-editor = ""
+editor = "vim"
 
 #-- Directory Editor
 # 
@@ -25,7 +25,7 @@ auto_check_update = true
 #-- cd on quit
 # Should we cd the shell to the last directory open in superfile when the
 # program exits? 
-cd_on_quit = false
+cd_on_quit = true
 
 #-- File Preview
 # Should we open a file preview by default whenever selection-hovering over a
@@ -113,7 +113,7 @@ show_select_icons = true
 #-- Transparent Background Support
 # Set to true to enable background transparency.
 # Requires: terminal support for colour transparency
-transparent_background = false
+transparent_background = true
 
 #-- File Preview Panel Width
 # Width of the file preview panel will be 1/n of the total width.
@@ -134,7 +134,7 @@ sidebar_width = 20
 #-- Sidebar Section Order
 # Order of sidebar sections (valid values: "home", "pinned", "disks")
 # Only enabled sections will be displayed
-sidebar_sections = ["home", "pinned", "disks"]
+sidebar_sections = ["home", "disks"]
 
 #-- Border
 # Make sure to add strings that are exactly one character wide!
