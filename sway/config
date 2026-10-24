@@ -6,10 +6,8 @@
 
 font pango:JetBrains Mono 11
 
-exec_always killall waybar
 exec_always waybar
 exec_always swaybg -i ~/Wallpapers/bear.png
-exec_always killall swaync
 exec_always swaync
 
 ### Variables
