@@ -1,0 +1,6 @@
+[terminal]
+vt = 2
+
+[default_session]
+user = "greeter"
+command = "/usr/sbin/tuigreet --cmd sway --theme 'border=yellow;text=white;prompt=cyan;time=white;action=yellow;button=yellow;container=black;input=white' --remember --asterisks"
