@@ -8,9 +8,11 @@ set -Eeuo pipefail
 
 CONFIG_DIR="$HOME/.config"
 PACKAGES_DIR="$CONFIG_DIR/packages"
+SYSTEM_DIR="$CONFIG_DIR/system"
 
 PACMAN_LIST="$PACKAGES_DIR/pacman.txt"
 AUR_LIST="$PACKAGES_DIR/aur.txt"
+SYSTEM_LIST="$PACKAGES_DIR/system.txt"
 
 ZSH_CUSTOM="$HOME/.oh-my-zsh/custom"
 NVM_DIR="$HOME/.nvm"
@@ -156,6 +158,115 @@ install_packages() {
 }
 
 # ============================================================
+# System packages
+# ============================================================
+
+install_system_packages() {
+    info "Instalowanie pakietów systemowych..."
+
+    local packages
+    mapfile -t packages < <(read_package_list "$SYSTEM_LIST")
+
+    if ((${#packages[@]} == 0)); then
+        warn "Lista pakietów systemowych jest pusta."
+        return
+    fi
+
+    sudo pacman -S --needed "${packages[@]}"
+
+    success "Pakiety systemowe zainstalowane."
+}
+
+# ============================================================
+# System configuration
+# ============================================================
+
+backup_system_path() {
+    local target="$1"
+
+    if sudo test -e "$target" || sudo test -L "$target"; then
+        local backup="${target}.backup.$(date +%Y%m%d-%H%M%S)"
+
+        sudo mv "$target" "$backup"
+        warn "Utworzono kopię: $backup"
+    fi
+}
+
+install_system_file() {
+    local source="$1"
+    local target="$2"
+
+    backup_system_path "$target"
+
+    sudo install -D -m 644 "$source" "$target"
+
+    success "Skopiowano: $source -> $target"
+}
+
+install_system_config() {
+    info "Instalowanie konfiguracji systemowej..."
+
+    # Check all source files before making any changes.
+    local files=(
+        "$SYSTEM_DIR/etc_greetd_config.toml"
+        "$SYSTEM_DIR/etc_greetd_kanagawa-dragon.colors"
+        "$SYSTEM_DIR/etc_systemd_system_greetd_service_d_override.conf"
+    )
+
+    for file in "${files[@]}"; do
+        if [[ ! -f "$file" ]]; then
+            error "Nie znaleziono pliku: $file"
+            return 1
+        fi
+    done
+
+    install_system_file \
+        "$SYSTEM_DIR/etc_greetd_config.toml" \
+        "/etc/greetd/config.toml"
+
+    install_system_file \
+        "$SYSTEM_DIR/etc_greetd_kanagawa-dragon.colors" \
+        "/etc/greetd/kanagawa-dragon.colors"
+
+    install_system_file \
+        "$SYSTEM_DIR/etc_systemd_system_greetd_service_d_override.conf" \
+        "/etc/systemd/system/greetd.service.d/override.conf"
+
+    info "Przeładowywanie konfiguracji systemd..."
+
+    sudo systemctl daemon-reload
+
+    success "Konfiguracja systemowa zainstalowana."
+}
+
+install_system() {
+    install_system_packages
+    install_system_config
+
+    info "Weryfikacja dostępnych poleceń..."
+
+    if command -v tuigreet >/dev/null 2>&1; then
+        success "tuigreet: $(command -v tuigreet)"
+    else
+        warn "Nie znaleziono polecenia tuigreet."
+    fi
+
+    if command -v setvtrgb >/dev/null 2>&1; then
+        success "setvtrgb: $(command -v setvtrgb)"
+    else
+        warn "Nie znaleziono polecenia setvtrgb."
+    fi
+
+    if getent passwd greeter >/dev/null 2>&1; then
+        success "Użytkownik greeter istnieje."
+    else
+        warn "Nie znaleziono użytkownika greeter."
+    fi
+
+    warn "greetd NIE został włączony. Wymaga ręcznej weryfikacji."
+}
+
+# ============================================================
 # Oh My Zsh
 # ============================================================
 
@@ -276,6 +387,7 @@ Usage: ./install.sh [OPTION]
 Options:
   --packages    Install pacman and AUR packages
   --config      Install user configuration and dependencies
+  --system      Install system packages and configuration
   --all         Install everything
   --help        Show this help
 EOF
@@ -291,9 +403,13 @@ main() {
         --config)
             install_config
             ;;
+        --system)
+            install_system
+            ;;
         --all)
             install_packages
             install_config
+            install_system
             ;;
         --help|-h)
             show_help
