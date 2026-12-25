@@ -2,3 +2,14 @@ dconf
 gtk-3.0
 mozilla
 pulse
+
+*.tmp
+*.swp
+*.bak
+*~
+
+*.log
+
+.env
+.env.*
+*.secret

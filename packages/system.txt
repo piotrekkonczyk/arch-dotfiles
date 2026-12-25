@@ -1,0 +1,4 @@
+greetd
+greetd-tuigreet
+networkmanager
+openssh

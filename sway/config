@@ -16,7 +16,7 @@ set $browser firefox
 set $notification_client swaync-client -t -sw
 set $file_manager spf
 
-    bindsym $mod+m workspace 0, exec $term -e $file_manager
+    bindsym $mod+n workspace 0, exec $term -e $file_manager
     bindsym $mod+f workspace 1, exec $browser
     bindsym $mod+t workspace 2, exec $term
     bindsym $mod+space exec $menu -show drun
