@@ -1,0 +1,186 @@
+/* Kanagawa Dragon — GTK3 */
+
+* {
+    color: #ff0000 !important;
+}
+
+@define-color background #0D0C0C;
+@define-color surface    #1D1C19;
+@define-color surface2   #282727;
+@define-color border     #393836;
+
+@define-color foreground #DCD7BA;
+@define-color muted      #9C9A8A;
+
+@define-color red        #C4746E;
+@define-color orange     #B98D7B;
+@define-color yellow     #C4B28A;
+@define-color green      #87A987;
+@define-color blue       #8BA4B0;
+
+/* Main window */
+
+window,
+window.background {
+    background-color: @background;
+    color: @foreground;
+}
+
+dialog,
+.background {
+    background-color: @background;
+    color: @foreground;
+}
+
+/* Containers */
+
+frame,
+.frame,
+notebook,
+notebook > header {
+    background-color: @background;
+    color: @foreground;
+}
+
+notebook > header {
+    border-color: @border;
+}
+
+notebook tab {
+    background-color: @surface;
+    color: @muted;
+    padding: 7px 12px;
+}
+
+notebook tab:checked {
+    background-color: @surface2;
+    color: @yellow;
+    border-bottom: 2px solid @red;
+}
+
+/* Labels */
+
+label {
+    color: @foreground;
+}
+
+/* Buttons */
+
+button {
+    background-color: @surface;
+    color: @foreground;
+    border: 1px solid @border;
+    border-radius: 6px;
+    padding: 5px 9px;
+}
+
+button:hover {
+    background-color: @surface2;
+    border-color: @red;
+}
+
+button:active,
+button:checked {
+    background-color: @surface2;
+    color: @yellow;
+}
+
+/* Sliders */
+
+scale trough {
+    background-color: @surface2;
+    border: 1px solid @border;
+    border-radius: 6px;
+    min-height: 6px;
+}
+
+scale highlight {
+    background-color: @red;
+    border-radius: 6px;
+}
+
+scale slider {
+    background-color: @yellow;
+    border: 2px solid @background;
+    min-width: 14px;
+    min-height: 14px;
+    border-radius: 50%;
+}
+
+scale slider:hover {
+    background-color: @orange;
+}
+
+/* Switches */
+
+switch {
+    background-color: @surface2;
+    border: 1px solid @border;
+    border-radius: 14px;
+}
+
+switch:checked {
+    background-color: @green;
+}
+
+switch slider {
+    background-color: @foreground;
+    border-radius: 50%;
+}
+
+/* Dropdowns and entries */
+
+combobox,
+dropdown,
+entry {
+    background-color: @surface;
+    color: @foreground;
+    border: 1px solid @border;
+    border-radius: 5px;
+}
+
+entry:focus,
+combobox:focus {
+    border-color: @red;
+}
+
+/* Lists */
+
+list,
+row {
+    background-color: @background;
+    color: @foreground;
+}
+
+row:hover {
+    background-color: @surface;
+}
+
+row:selected {
+    background-color: @surface2;
+    color: @yellow;
+}
+
+/* Scrollbars */
+
+scrollbar trough {
+    background-color: @background;
+}
+
+scrollbar slider {
+    background-color: @border;
+    border-radius: 8px;
+}
+
+scrollbar slider:hover {
+    background-color: @muted;
+}
+
+/* Tooltips */
+
+tooltip {
+    background-color: @surface2;
+    color: @foreground;
+    border: 1px solid @border;
+    border-radius: 5px;
+}
