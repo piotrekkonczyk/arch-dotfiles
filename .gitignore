@@ -1,7 +1,8 @@
 dconf
-gtk-3.0
 mozilla
 pulse
+go
+pavucontrol.ini
 
 *.tmp
 *.swp
