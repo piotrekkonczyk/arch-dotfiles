@@ -1,0 +1,263 @@
+# =========================================
+# Kanagawa Dragon — eza
+# =========================================
+
+colourful: true
+
+# File kinds
+filekinds:
+  normal:
+    foreground: "#DCD7BA"
+  directory:
+    foreground: "#8BA4B0"
+    is_bold: true
+  symlink:
+    foreground: "#87A987"
+  pipe:
+    foreground: "#B98D7B"
+  block_device:
+    foreground: "#C4B28A"
+  char_device:
+    foreground: "#C4B28A"
+  socket:
+    foreground: "#B98D7B"
+  special:
+    foreground: "#C4746E"
+  executable:
+    foreground: "#87A987"
+    is_bold: true
+  mount_point:
+    foreground: "#8BA4B0"
+    is_bold: true
+
+# Permissions
+perms:
+  user_read:
+    foreground: "#87A987"
+  user_write:
+    foreground: "#C4746E"
+  user_execute_file:
+    foreground: "#C4B28A"
+    is_bold: true
+  group_read:
+    foreground: "#9C9A8A"
+  group_write:
+    foreground: "#C4746E"
+  group_execute:
+    foreground: "#C4B28A"
+  other_read:
+    foreground: "#9C9A8A"
+  other_write:
+    foreground: "#C4746E"
+  other_execute:
+    foreground: "#C4B28A"
+  special_user_file:
+    foreground: "#C4746E"
+  special_other:
+    foreground: "#C4746E"
+  attribute:
+    foreground: "#8BA4B0"
+
+# File sizes
+size:
+  major:
+    foreground: "#C4746E"
+  large:
+    foreground: "#B98D7B"
+  medium:
+    foreground: "#C4B28A"
+  small:
+    foreground: "#87A987"
+  number_byte:
+    foreground: "#DCD7BA"
+  number_kilo:
+    foreground: "#87A987"
+  number_mega:
+    foreground: "#C4B28A"
+  number_giga:
+    foreground: "#B98D7B"
+  number_huge:
+    foreground: "#C4746E"
+  unit_byte:
+    foreground: "#9C9A8A"
+  unit_kilo:
+    foreground: "#9C9A8A"
+  unit_mega:
+    foreground: "#9C9A8A"
+  unit_giga:
+    foreground: "#9C9A8A"
+  unit_huge:
+    foreground: "#9C9A8A"
+
+# Users and groups
+users:
+  user_you:
+    foreground: "#87A987"
+    is_bold: true
+  user_root:
+    foreground: "#C4746E"
+    is_bold: true
+  user_other:
+    foreground: "#8BA4B0"
+  group_yours:
+    foreground: "#87A987"
+  group_other:
+    foreground: "#9C9A8A"
+
+# Links
+links:
+  normal:
+    foreground: "#8BA4B0"
+  multi_link_file:
+    foreground: "#C4B28A"
+
+# Git status
+git:
+  new:
+    foreground: "#87A987"
+  modified:
+    foreground: "#C4B28A"
+  deleted:
+    foreground: "#C4746E"
+  renamed:
+    foreground: "#8BA4B0"
+  typechange:
+    foreground: "#B98D7B"
+  ignored:
+    foreground: "#9C9A8A"
+    is_dimmed: true
+  conflicted:
+    foreground: "#C4746E"
+    is_bold: true
+
+# Dates
+date:
+  foreground: "#9C9A8A"
+
+# Other metadata
+inode:
+  foreground: "#9C9A8A"
+
+blocks:
+  foreground: "#9C9A8A"
+
+header:
+  foreground: "#C4B28A"
+  is_bold: true
+
+octal:
+  foreground: "#B98D7B"
+
+flags:
+  foreground: "#C4746E"
+
+punctuation:
+  foreground: "#9C9A8A"
+
+control_char:
+  foreground: "#C4746E"
+
+broken_symlink:
+  foreground: "#C4746E"
+  is_bold: true
+
+broken_path_overlay:
+  foreground: "#C4746E"
+  is_underline: true
+
+# File types
+file_type:
+  image:
+    foreground: "#B98D7B"
+  video:
+    foreground: "#C4746E"
+  music:
+    foreground: "#8BA4B0"
+  crypto:
+    foreground: "#C4B28A"
+  document:
+    foreground: "#87A987"
+  compressed:
+    foreground: "#C4746E"
+  temp:
+    foreground: "#9C9A8A"
+    is_dimmed: true
+  compiled:
+    foreground: "#B98D7B"
+  build:
+    foreground: "#C4B28A"
+  source:
+    foreground: "#8BA4B0"
+
+# Special filenames
+filenames:
+  ".zshrc":
+    filename:
+      foreground: "#C4B28A"
+      is_bold: true
+  ".gitignore":
+    filename:
+      foreground: "#C4746E"
+  "config.rasi":
+    filename:
+      foreground: "#8BA4B0"
+  "starship.toml":
+    filename:
+      foreground: "#C4B28A"
+  "install.sh":
+    filename:
+      foreground: "#87A987"
+      is_bold: true
+  "Dockerfile":
+    filename:
+      foreground: "#8BA4B0"
+      is_bold: true
+  "Makefile":
+    filename:
+      foreground: "#C4B28A"
+      is_bold: true
+
+# Extensions
+extensions:
+  md:
+    filename:
+      foreground: "#8BA4B0"
+  toml:
+    filename:
+      foreground: "#C4B28A"
+  yaml:
+    filename:
+      foreground: "#C4B28A"
+  yml:
+    filename:
+      foreground: "#C4B28A"
+  json:
+    filename:
+      foreground: "#B98D7B"
+  sh:
+    filename:
+      foreground: "#87A987"
+  py:
+    filename:
+      foreground: "#C4B28A"
+  lua:
+    filename:
+      foreground: "#8BA4B0"
+  conf:
+    filename:
+      foreground: "#C4B28A"
+  css:
+    filename:
+      foreground: "#B98D7B"
+  log:
+    filename:
+      foreground: "#9C9A8A"
+  zip:
+    filename:
+      foreground: "#C4746E"
+  tar:
+    filename:
+      foreground: "#C4746E"
+  gz:
+    filename:
+      foreground: "#C4746E"
