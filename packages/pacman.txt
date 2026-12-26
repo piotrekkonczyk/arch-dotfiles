@@ -17,6 +17,7 @@ gvfs-smb
 imagemagick
 kitty
 lazygit
+libatomic
 libraw
 lua
 man-db
