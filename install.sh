@@ -297,8 +297,17 @@ enable_greetd() {
 # ============================================================
 
 install_grub_theme() {
-    if [[ ! -f /etc/default/grub || ! -d /boot/grub ]]; then
-        warn "GRUB not found in /boot/grub, skipping the theme."
+    # sudo: the ESP mounted at /boot is often readable by root only.
+    local grub_cfg="" candidate
+    for candidate in /boot/grub/grub.cfg /efi/grub/grub.cfg /boot/efi/grub/grub.cfg; do
+        if sudo test -f "$candidate"; then
+            grub_cfg="$candidate"
+            break
+        fi
+    done
+
+    if [[ ! -f /etc/default/grub || -z "$grub_cfg" ]]; then
+        warn "GRUB configuration not found, skipping the theme."
         return
     fi
 
@@ -317,7 +326,7 @@ install_grub_theme() {
         printf 'GRUB_THEME="%s/theme.txt"\n' "$theme_dir" | sudo tee -a /etc/default/grub >/dev/null
     fi
 
-    sudo grub-mkconfig -o /boot/grub/grub.cfg
+    sudo grub-mkconfig -o "$grub_cfg"
 
     success "GRUB theme installed."
 }
