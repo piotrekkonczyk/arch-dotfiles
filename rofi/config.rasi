@@ -1,0 +1,133 @@
+/* =========================================
+ * Kanagawa Dragon — Rofi
+ * ========================================= */
+
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    terminal: "kitty";
+    drun-display-format: "{name}";
+    display-drun: "󰀻  Apps";
+    display-run: "󰆍  Run";
+    display-window: "󰖯  Windows";
+    disable-history: false;
+    sorting-method: "fzf";
+    matching: "fuzzy";
+    sort: true;
+    hover-select: false;
+}
+
+* {
+    bg: #0D0C0C;
+    bg-alt: #1D1C19;
+    surface: #282727;
+    border: #393836;
+
+    fg: #DCD7BA;
+    muted: #9C9A8A;
+
+    red: #C4746E;
+    orange: #B98D7B;
+    yellow: #C4B28A;
+    green: #87A987;
+    blue: #8BA4B0;
+
+    background-color: @bg;
+    text-color: @fg;
+
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    width: 42%;
+    border: 2px;
+    border-color: @border;
+    border-radius: 12px;
+    background-color: @bg;
+    padding: 18px;
+}
+
+mainbox {
+    background-color: transparent;
+    spacing: 14px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border: 1px;
+    border-color: @border;
+    border-radius: 8px;
+    padding: 12px;
+    spacing: 10px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @red;
+    background-color: transparent;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @fg;
+    placeholder: "Search...";
+    placeholder-color: @muted;
+    cursor: text;
+}
+
+listview {
+    background-color: transparent;
+    columns: 1;
+    lines: 8;
+    spacing: 5px;
+    fixed-height: false;
+    scrollbar: false;
+}
+
+element {
+    background-color: transparent;
+    text-color: @fg;
+    border-radius: 7px;
+    padding: 9px;
+    spacing: 10px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: @surface;
+    text-color: @red;
+    border: 1px;
+    border-color: @red;
+}
+
+element alternate.normal {
+    background-color: @bg;
+    text-color: @fg;
+}
+
+element-icon {
+    size: 24px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+message {
+    background-color: @bg-alt;
+    border-radius: 7px;
+    padding: 10px;
+}
+
+textbox {
+    background-color: transparent;
+    text-color: @muted;
+}
