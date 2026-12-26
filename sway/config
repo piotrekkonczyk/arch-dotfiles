@@ -1,5 +1,6 @@
 font pango:JetBrains Mono 11
 
+exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 exec_always waybar
 exec_always swaybg -i ~/.config/sway/Wallpaper.png
 exec_always swaync
