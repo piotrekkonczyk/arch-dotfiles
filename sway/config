@@ -17,6 +17,8 @@ set $notification_client swaync-client -t -sw
 set $file_manager spf
 set $screenshot flameshot gui
 set $audio pavucontrol
+set $network nm-applet
+set $screen_lock $HOME/.config/gtklock/lock.sh
 
     bindsym $mod+n workspace 0, exec $term -e $file_manager
     bindsym $mod+f workspace 1, exec $browser
@@ -24,6 +26,8 @@ set $audio pavucontrol
     bindsym $mod+space exec $menu -show drun
     bindsym $mod+Shift+s exec $screenshot
     bindsym $mod+F12 exec $audio
+    bindsym $mod+F2 exec $network
+    bindsym Ctrl+Shift+l exec $screen_lock
 
     bindsym $mod+q kill
 

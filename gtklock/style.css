@@ -1,0 +1,54 @@
+/* =========================================
+   Kanagawa Dragon — GTKLock
+   ========================================= */
+
+window {
+    background-color: #0D0C0C;
+    color: #DCD7BA;
+    font-family: "JetBrainsMono Nerd Font";
+}
+
+/* Main container */
+#window-box {
+    padding: 64px;
+}
+
+/* Clock */
+#clock-label {
+    color: #C4B28A;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 64pt;
+    font-weight: 500;
+}
+
+/* Date */
+#date-label {
+    color: #8BA4B0;
+    font-size: 14pt;
+}
+
+/* Password */
+#input-field {
+    background-color: #1D1C19;
+    color: #DCD7BA;
+    border: 1px solid #393836;
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-size: 16pt;
+    caret-color: #C4B28A;
+    box-shadow: none;
+}
+
+#input-field:focus {
+    border-color: #C4B28A;
+    box-shadow: none;
+}
+
+/* Messages */
+#error-label {
+    color: #C4746E;
+}
+
+#warning-label {
+    color: #C4B28A;
+}

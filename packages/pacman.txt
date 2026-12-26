@@ -10,6 +10,7 @@ grim
 gst-libav
 gst-plugins-base
 gst-plugins-good
+gtklock
 gtksourceview5
 gvfs
 gvfs-smb
