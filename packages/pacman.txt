@@ -51,3 +51,9 @@ xdg-desktop-portal-wlr
 zellij
 zig
 zsh
+base-devel
+brightnessctl
+curl
+libpulse
+playerctl
+unzip
