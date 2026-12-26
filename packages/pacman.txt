@@ -1,5 +1,6 @@
 btop
 dcraw
+eza
 fastfetch
 ffmpegthumbnailer
 firefox
@@ -30,6 +31,7 @@ python-pylatexenc
 ripgrep
 rofi
 slurp
+starship
 superfile
 sway
 swaybg
