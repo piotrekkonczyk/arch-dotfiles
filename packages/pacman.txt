@@ -57,3 +57,5 @@ curl
 libpulse
 playerctl
 unzip
+gsettings-desktop-schemas
+dconf
