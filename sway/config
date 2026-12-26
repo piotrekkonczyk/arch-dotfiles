@@ -15,11 +15,15 @@ set $menu rofi
 set $browser firefox
 set $notification_client swaync-client -t -sw
 set $file_manager spf
+set $screenshot flameshot gui
+set $audio pavucontrol
 
     bindsym $mod+n workspace 0, exec $term -e $file_manager
     bindsym $mod+f workspace 1, exec $browser
     bindsym $mod+t workspace 2, exec $term
     bindsym $mod+space exec $menu -show drun
+    bindsym $mod+Shift+s exec $screenshot
+    bindsym $mod+F12 exec $audio
 
     bindsym $mod+q kill
 
@@ -126,5 +130,7 @@ bindsym Print exec grim
 default_border none
 for_window [app_id=$term] opacity 0.9
 for_window [app_id=$browser] opacity 0.96
+
+exec_always dbus-update-activation-environment --systemd WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway
 
 include /etc/sway/config.d/*
