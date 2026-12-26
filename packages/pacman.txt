@@ -19,6 +19,8 @@ libraw
 lua
 man-db
 neovim
+network-manager-applet
+nm-connection-editor
 pavucontrol
 pipewire-alsa
 pipewire-audio

@@ -3,7 +3,7 @@
   "position": "top",
   "modules-left": ["sway/workspaces"],
   "modules-center": ["memory", "disk"],
-  "modules-right": ["clock"],
+  "modules-right": ["network", "clock"],
   "reload_style_on_change": true,
     "sway/window": {
       "format": "<b>{class}</b>  {title}",
@@ -36,6 +36,16 @@
       "exec-if": "which swaync-client",
       "exec": "swaync-client -swb",
       "escape": true
+    },
+
+    "network": {
+        "format-wifi": "󰤨",
+        "format-ethernet": "󰤨",
+        "format-disconnected": "󰤭",
+        "tooltip": true,
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": "{ifname}",
+        "on-click": "nm-connection-editor"
     },
  
     "memory": {
